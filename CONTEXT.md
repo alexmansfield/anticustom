@@ -16,6 +16,10 @@ _Avoid_: validation level, check type
 The two severity tiers of a failure state that must never blur. An **advisory** finding (the `warning` threshold) is dismissible and tuned for human editors; it informs. An **enforced** finding (the `gated` threshold) is blocking, stricter, and tuned for AI agents and the publish gate; it prevents shipping.
 _Avoid_: soft/hard error, warning/blocker (as the canonical names)
 
+**Browser driver**:
+The swappable executable the layout harness hands a JSON job (page URL, viewports, measurement script) on stdin and reads JSON measurements back from on stdout. Thin by contract — load, emulate each viewport, run the script, report browser version; everything else is harness-side. Chosen explicitly (`ANTI_BROWSER_DRIVER`), default chrome-php via Composer; the known-bad fixtures are its conformance suite (ADR 0004 amendment). Distinct from the in-session chrome-devtools MCP, which is advisory/debug only and never produces enforced verdicts.
+_Avoid_: runner, browser backend, MCP harness
+
 **Input palette**:
 The five field types component/form creators offer end users: `text`, `textarea` (strictly plain, always escaped), `leantext` (inline WYSIWYG: marks + named styles + `<br>`), `richtext` (block-capable WYSIWYG, editor TBD), `html` (raw source, sanitized on output against a fixed, widen-only allowlist: paragraphs, `h2`–`h6`, lists, marks, `br`, links; ADR 0030). Richness rides on the type; graduation lives inside each type (see ADR 0014).
 _Avoid_: four-type palette, input types (as the canonical name)
