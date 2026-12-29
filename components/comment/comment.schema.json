@@ -71,6 +71,30 @@
       "runtime": true
     },
     {
+      "name": "pending",
+      "type": "boolean",
+      "label": "Pending",
+      "description": "Whether the comment is awaiting moderation. Shows the moderation notice.",
+      "default": false,
+      "runtime": true
+    },
+    {
+      "name": "moderation_text",
+      "type": "text",
+      "label": "Moderation Notice",
+      "description": "Notice shown on a pending comment",
+      "default": "Your comment is awaiting moderation.",
+      "runtime": true
+    },
+    {
+      "name": "by_post_author",
+      "type": "boolean",
+      "label": "By Post Author",
+      "description": "Whether the post's author wrote the comment, so skins can highlight it",
+      "default": false,
+      "runtime": true
+    },
+    {
       "name": "palette",
       "type": "palette",
       "label": "Palette",
@@ -92,6 +116,8 @@
     "font-weight-medium",
     "palette-surface",
     "palette-hard-contrast",
-    "palette-ultra-soft-contrast"
+    "palette-ultra-soft-contrast",
+    "border-l",
+    "palette-accent"
   ]
 }

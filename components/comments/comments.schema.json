@@ -47,6 +47,21 @@
             "type": "string",
             "description": "Reply link. Trusted HTML, output as is: the host must sanitize it (ADR 0031)."
           },
+          "pending": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the comment is awaiting moderation. Shows the moderation notice."
+          },
+          "moderation_text": {
+            "type": "string",
+            "default": "Your comment is awaiting moderation.",
+            "description": "Notice shown on a pending comment"
+          },
+          "by_post_author": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the post's author wrote the comment, so skins can highlight it"
+          },
           "depth": {
             "type": "integer",
             "default": 1,

@@ -351,6 +351,16 @@ check('comment/id', strpos($h, 'id="comment-7"') !== false);
 check('comment/escape', strpos($h, 'Ann &lt;script&gt;') !== false && strpos($h, '<script') === false);
 check('comment/trusted', strpos($h, $comment['content']) !== false && strpos($h, $comment['reply_link']) !== false);
 
+check('comment/plain', strpos($h, '<article class="anti-comment" id') !== false && strpos($h, 'moderation') === false);
+
+$h = render_html('comment', ['pending' => true, 'avatar' => 'https://a.test/a.png'] + $comment);
+check('comment/pending', strpos($h, 'anti-comment--pending') !== false
+    && strpos($h, '>Your comment is awaiting moderation.</p>') !== false);
+check('comment/avatar', strpos($h, 'width="40" height="40"') !== false);
+$h = render_html('comments', ['comments' => [['pending' => true, 'moderation_text' => 'En attente <b>'] + $comment, ['by_post_author' => true] + $comment]]);
+check('comments/pending', substr_count($h, '>En attente &lt;b&gt;</p>') === 1);
+check('comments/author', substr_count($h, 'anti-comment--by-post-author') === 1);
+
 foreach (['javascript:alert(1)', ' JavaScript:alert(1)', "java\tscript:alert(1)", 'data:text/html,x'] as $i => $bad) {
     $h = render_html('comment', ['author_url' => $bad] + $comment);
     check("comment/bad-url-{$i}", strpos($h, 'href="" rel=') !== false && stripos($h, 'alert(1)') === false);
