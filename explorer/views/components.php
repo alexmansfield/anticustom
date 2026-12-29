@@ -65,9 +65,9 @@ $samples = [
         'heading' => '4 comments',
         'comments' => [
             ['id' => '1', 'depth' => 1, 'author' => 'Jane Smith', 'author_url' => '#', 'date' => 'May 1, 2026', 'permalink' => '#comment-1', 'content' => '<p>Great article. How does threading work here?</p>', 'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>'],
-            ['id' => '2', 'depth' => 2, 'author' => 'Bob Jones', 'date' => 'May 1, 2026', 'permalink' => '#comment-2', 'content' => '<p>Each comment is indented by its depth.</p>', 'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>'],
+            ['id' => '2', 'depth' => 2, 'by_post_author' => true, 'author' => 'Bob Jones', 'date' => 'May 1, 2026', 'permalink' => '#comment-2', 'content' => '<p>Each comment is indented by its depth.</p>', 'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>'],
             ['id' => '3', 'depth' => 9, 'author' => 'Carol White', 'date' => 'May 2, 2026', 'permalink' => '#comment-3', 'content' => '<p>A very deep reply stops at the indent cap.</p>'],
-            ['id' => '4', 'depth' => 1, 'author' => 'Dan Brown', 'date' => 'May 3, 2026', 'permalink' => '#comment-4', 'content' => '<p>Back at the top level.</p>', 'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>'],
+            ['id' => '4', 'depth' => 1, 'pending' => true, 'author' => 'Dan Brown', 'date' => 'May 3, 2026', 'permalink' => '#comment-4', 'content' => '<p>Back at the top level.</p>'],
         ],
         'pagination' => '<span class="page-numbers current">1</span> <a class="page-numbers" href="#">2</a> <a class="next page-numbers" href="#">Next</a>',
         // Matches the markup of WordPress core's comment_form()

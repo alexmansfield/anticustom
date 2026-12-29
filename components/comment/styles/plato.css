@@ -20,6 +20,14 @@
     background-color: var(--palette-surface, #ffffff);
 }
 
+.anti-comment--by-post-author {
+    border-inline-start: var(--border-l, var(--border)) solid var(--palette-accent, #2563eb);
+}
+
+.anti-comment__moderation {
+    font-size: var(--text-s, var(--text));
+}
+
 .anti-comment__author {
     font-size: var(--text-m, var(--text));
     font-weight: 600;
