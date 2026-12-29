@@ -140,6 +140,10 @@ $classes = anti_classes([
 | `anti_interpolate($template, $data)` | Replace `{field}` placeholders |
 | `anti_interpolate_props($props, $data)` | Recursively interpolate all string values |
 
+### Trusted HTML slots (ADR 0031)
+
+A few runtime props carry HTML the host generated, such as the comment form. Echo them raw, and only from a top-level prop (`echo $content`), never from a loop item (`echo $item['content']`): AntiPress's translator escapes the latter. Delegate each item to a child component instead, as `comments` does with `comment`. The host is responsible for sanitizing these values.
+
 ## Semantic heading level (ADR 0028)
 
 `intro`, `card`, and `hero` expose a `level` field (`h1`–`h6`, or `p`) that sets
@@ -283,7 +287,7 @@ Each slot also has generator-authored `-hover`/`-active` (`color-mix`, ADR 0026)
 
 - [ ] Schema has `name`, `label`, `version`, `category`, `fields`, `tokens_used`
 - [ ] Template extracts all props with defaults matching schema
-- [ ] All user content uses `html_escape()` or `attr_escape()`
+- [ ] All user content uses `html_escape()` or `attr_escape()` (except trusted HTML slots, ADR 0031)
 - [ ] CSS class prefix is `anti-{name}` (with `--` for modifiers)
 - [ ] `_base.css` works standalone (has fallback values)
 - [ ] Style files (e.g. `plato.css`) reference only tokens listed in `tokens_used`

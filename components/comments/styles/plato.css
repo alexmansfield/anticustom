@@ -1,0 +1,80 @@
+/**
+ * Comments Style: Plato
+ *
+ * Clean thread and form, matching plato's inputs and solid button.
+ *
+ * @package Anticustom
+ */
+
+.anti-comments {
+    --anti-comments-gap: var(--space-l, var(--space));
+    --anti-comments-item-gap: var(--space-m, var(--space));
+    --anti-comments-field-gap: var(--space-xs, var(--space));
+    --anti-comments-control-padding: var(--space-s, var(--space)) var(--space-m, var(--space));
+    --anti-comments-control-font: var(--text-m, var(--text));
+    --anti-comments-submit-padding: var(--space-s, var(--space)) var(--space-l, var(--space));
+
+    color: var(--palette-hard-contrast, #0f172a);
+}
+
+.anti-comments[data-palette] {
+    padding: var(--space-l, var(--space));
+    background-color: var(--palette-surface, #ffffff);
+}
+
+/* ==========================================================================
+   Headings & Messages
+   ========================================================================== */
+
+.anti-comments__heading {
+    font-size: var(--text-xl, var(--text));
+}
+
+.anti-comments .comment-reply-title {
+    font-size: var(--text-l, var(--text));
+}
+
+.anti-comments .comment-reply-title small {
+    font-size: var(--text-s, var(--text));
+    font-weight: 400;
+}
+
+.anti-comments__closed,
+.anti-comments :is(.comment-notes, .logged-in-as, .must-log-in) {
+    font-size: var(--text-s, var(--text));
+    color: var(--palette-hard-contrast, #475569);
+}
+
+/* ==========================================================================
+   Comment Form
+   ========================================================================== */
+
+.anti-comments .comment-form label {
+    font-size: var(--text-s, var(--text));
+    font-weight: var(--font-weight-medium, 500);
+}
+
+.anti-comments .comment-form .required {
+    color: var(--danger, #ef4444);
+}
+
+.anti-comments .comment-form textarea,
+.anti-comments .comment-form input:is([type="text"], [type="email"], [type="url"]) {
+    border: var(--border-m, var(--border)) solid var(--palette-ultra-soft-contrast, #cbd5e1);
+    background-color: var(--palette-surface, #ffffff);
+    color: var(--palette-hard-contrast, #0f172a);
+    border-radius: var(--radius-m, var(--radius));
+}
+
+.anti-comments .form-submit .submit {
+    background-color: var(--palette-hard-contrast, #0f172a);
+    color: var(--palette-surface, #ffffff);
+    border: var(--border-m, var(--border)) solid var(--palette-hard-contrast, #0f172a);
+    border-radius: var(--radius-m, var(--radius));
+    font-weight: var(--font-weight-medium, 500);
+}
+
+.anti-comments .form-submit .submit:hover {
+    background-color: var(--palette-hard-contrast-hover, var(--palette-hard-contrast, #0f172a));
+    border-color: var(--palette-hard-contrast-hover, var(--palette-hard-contrast, #0f172a));
+}

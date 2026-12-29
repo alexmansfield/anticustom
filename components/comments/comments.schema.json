@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "comments",
+  "label": "Comments",
+  "version": "1.0.0",
+  "category": "content",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 12a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/><path d=\"M21 9v12l-4-4h-6\"/></svg>",
+  "fields": [
+    {
+      "name": "comments",
+      "type": "array",
+      "label": "Comments",
+      "description": "Comments in thread order",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique comment id. The root element gets the id comment-{id}."
+          },
+          "author": {
+            "type": "string",
+            "description": "Comment author's name"
+          },
+          "author_url": {
+            "type": "string",
+            "description": "Link for the author's name"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "Avatar image URL"
+          },
+          "date": {
+            "type": "string",
+            "description": "Display-ready date"
+          },
+          "permalink": {
+            "type": "string",
+            "description": "Link to this comment"
+          },
+          "content": {
+            "type": "string",
+            "description": "Comment body. Trusted HTML, output as is: the host must sanitize it (ADR 0031)."
+          },
+          "reply_link": {
+            "type": "string",
+            "description": "Reply link. Trusted HTML, output as is: the host must sanitize it (ADR 0031)."
+          },
+          "depth": {
+            "type": "integer",
+            "default": 1,
+            "description": "Thread depth; 1 is top level"
+          }
+        }
+      },
+      "runtime": true
+    },
+    {
+      "name": "heading",
+      "type": "text",
+      "label": "Heading",
+      "description": "Heading above the list, such as \"3 comments\". Hidden when there are no comments.",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "level",
+      "type": "select",
+      "label": "Heading Level",
+      "description": "Semantic heading element for the heading above the list. \"Paragraph\" keeps the heading styling but leaves the document outline.",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "name": "closed_text",
+      "type": "text",
+      "label": "Closed Message",
+      "description": "Message shown below existing comments when commenting is closed",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "pagination",
+      "type": "string",
+      "label": "Pagination",
+      "description": "Pagination links. Trusted HTML, output as is: the host must sanitize it (ADR 0031).",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "label": "Form",
+      "description": "Comment form, in WordPress core's comment_form() markup. Trusted HTML, output as is: the host must sanitize it (ADR 0031).",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "palette",
+      "type": "palette",
+      "label": "Palette",
+      "description": "Color scheme for this component",
+      "default": "inherit"
+    }
+  ],
+  "tokens_used": [
+    "space-xs",
+    "space-s",
+    "space-m",
+    "space-l",
+    "text-s",
+    "text-m",
+    "text-l",
+    "text-xl",
+    "radius-m",
+    "radius-l",
+    "border-m",
+    "font-weight-medium",
+    "palette-surface",
+    "palette-hard-contrast",
+    "palette-ultra-soft-contrast",
+    "danger"
+  ]
+}
