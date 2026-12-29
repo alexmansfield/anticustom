@@ -52,6 +52,27 @@ $samples = [
         'title' => 'Token Loading Example',
         'line_numbers' => true,
     ],
+    'comment' => [
+        'id' => '101',
+        'author' => 'Jane Smith',
+        'author_url' => '#',
+        'date' => 'May 1, 2026',
+        'permalink' => '#comment-101',
+        'content' => '<p>A single comment, with <strong>inline marks</strong> and a quote:</p><blockquote><p>Comments arrive as HTML.</p></blockquote>',
+        'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>',
+    ],
+    'comments' => [
+        'heading' => '4 comments',
+        'comments' => [
+            ['id' => '1', 'depth' => 1, 'author' => 'Jane Smith', 'author_url' => '#', 'date' => 'May 1, 2026', 'permalink' => '#comment-1', 'content' => '<p>Great article. How does threading work here?</p>', 'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>'],
+            ['id' => '2', 'depth' => 2, 'author' => 'Bob Jones', 'date' => 'May 1, 2026', 'permalink' => '#comment-2', 'content' => '<p>Each comment is indented by its depth.</p>', 'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>'],
+            ['id' => '3', 'depth' => 9, 'author' => 'Carol White', 'date' => 'May 2, 2026', 'permalink' => '#comment-3', 'content' => '<p>A very deep reply stops at the indent cap.</p>'],
+            ['id' => '4', 'depth' => 1, 'author' => 'Dan Brown', 'date' => 'May 3, 2026', 'permalink' => '#comment-4', 'content' => '<p>Back at the top level.</p>', 'reply_link' => '<a class="comment-reply-link" href="#respond">Reply</a>'],
+        ],
+        'pagination' => '<span class="page-numbers current">1</span> <a class="page-numbers" href="#">2</a> <a class="next page-numbers" href="#">Next</a>',
+        // Matches the markup of WordPress core's comment_form()
+        'form' => '<div id="respond" class="comment-respond"><h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="#respond">Cancel reply</a></small></h3><form class="comment-form"><p class="comment-notes">Required fields are marked <span class="required">*</span></p><p class="comment-form-comment"><label for="comment">Comment <span class="required">*</span></label> <textarea id="comment" name="comment" cols="45" rows="8"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" size="30"></p><p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="email" size="30"></p><p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="url" size="30"></p><p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes"> <label for="wp-comment-cookies-consent">Save my details for next time.</label></p><p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment"></p></form></div>',
+    ],
     'container' => [
         'layout' => 'grid',
         'columns' => '3',

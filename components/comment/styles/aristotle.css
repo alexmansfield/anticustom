@@ -1,0 +1,40 @@
+/**
+ * Comment Style: Aristotle
+ *
+ * Flat, ruled comments. Border instead of shadow.
+ *
+ * @package Anticustom
+ */
+
+.anti-comment {
+    --anti-comment-gap: var(--space-s, var(--space));
+    --anti-comment-padding: var(--space-m, var(--space));
+    --anti-comment-quote-border: var(--border-m, var(--border)) solid var(--palette-ultra-soft-contrast, #cbd5e1);
+
+    color: var(--palette-hard-contrast, #0f172a);
+    border-radius: var(--radius-l, var(--radius));
+    border: var(--border-s, var(--border)) solid var(--palette-ultra-soft-contrast, #e2e8f0);
+}
+
+.anti-comment[data-palette] {
+    background-color: var(--palette-surface, #ffffff);
+}
+
+.anti-comment__author {
+    font-size: var(--text-m, var(--text));
+    font-weight: 600;
+}
+
+.anti-comment__date {
+    font-size: var(--text-s, var(--text));
+    color: var(--palette-hard-contrast, #475569);
+}
+
+.anti-comment__content {
+    font-size: var(--text-m, var(--text));
+}
+
+.anti-comment__reply {
+    font-size: var(--text-s, var(--text));
+    font-weight: var(--font-weight-medium, 500);
+}

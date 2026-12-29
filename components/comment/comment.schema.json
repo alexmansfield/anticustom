@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "comment",
+  "label": "Comment",
+  "version": "1.0.0",
+  "category": "content",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "label": "ID",
+      "description": "Unique comment id. The root element gets the id comment-{id}.",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "author",
+      "type": "text",
+      "label": "Author",
+      "description": "Comment author's name",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "author_url",
+      "type": "url",
+      "label": "Author URL",
+      "description": "Link for the author's name",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "avatar",
+      "type": "image",
+      "label": "Avatar",
+      "description": "Avatar image URL",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "date",
+      "type": "text",
+      "label": "Date",
+      "description": "Display-ready date",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "permalink",
+      "type": "url",
+      "label": "Permalink",
+      "description": "Link to this comment",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "label": "Content",
+      "description": "Comment body. Trusted HTML, output as is: the host must sanitize it (ADR 0031).",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "reply_link",
+      "type": "string",
+      "label": "Reply Link",
+      "description": "Reply link. Trusted HTML, output as is: the host must sanitize it (ADR 0031).",
+      "default": "",
+      "runtime": true
+    },
+    {
+      "name": "palette",
+      "type": "palette",
+      "label": "Palette",
+      "description": "Color scheme for this component",
+      "default": "inherit"
+    }
+  ],
+  "tokens_used": [
+    "space-s",
+    "space-m",
+    "text-s",
+    "text-m",
+    "radius-m",
+    "radius-l",
+    "radius-full",
+    "border-s",
+    "border-m",
+    "shadow-m",
+    "font-weight-medium",
+    "palette-surface",
+    "palette-hard-contrast",
+    "palette-ultra-soft-contrast"
+  ]
+}

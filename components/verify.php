@@ -335,6 +335,44 @@ check('hero/level-eyebrow', strpos($h, '<h1 class="anti-intro__eyebrow"') !== fa
     && strpos($h, '<p class="anti-intro__title"') !== false);
 
 // ─────────────────────────────────────────────────
+// Test: Comment & Comments (trusted HTML slots: ADR 0031)
+// ─────────────────────────────────────────────────
+$comment = [
+    'id' => 7,
+    'author' => 'Ann <script>',
+    'date' => 'May 1',
+    'content' => '<p>Hi</p><blockquote>Quote</blockquote>',
+    'reply_link' => '<a class="comment-reply-link" data-commentid="7" href="#respond">Reply</a>',
+];
+$form = '<div id="respond" class="comment-respond"><form class="comment-form"></form></div>';
+
+$h = render_html('comment', $comment);
+check('comment/id', strpos($h, 'id="comment-7"') !== false);
+check('comment/escape', strpos($h, 'Ann &lt;script&gt;') !== false && strpos($h, '<script') === false);
+check('comment/trusted', strpos($h, $comment['content']) !== false && strpos($h, $comment['reply_link']) !== false);
+
+$h = render_html('comments', [
+    'comments' => [$comment, ['id' => 8, 'depth' => '3; color: red'] + $comment],
+    'heading' => '2 comments',
+    'level' => 'h3',
+    'closed_text' => 'Comments are closed.',
+    'pagination' => '<a class="page-numbers" href="#">2</a>',
+    'form' => $form,
+]);
+check('comments/delegate', substr_count($h, '<article class="anti-comment"') === 2);
+check('comments/depth', strpos($h, '--anti-comments-depth: 1"') !== false
+    && strpos($h, '--anti-comments-depth: 3"') !== false);
+check('comments/heading', strpos($h, '<h3 class="anti-comments__heading">2 comments</h3>') !== false);
+check('comments/slots', strpos($h, $form) !== false && strpos($h, 'page-numbers') !== false
+    && strpos($h, 'Comments are closed.') !== false);
+
+check('comments/empty', trim(render_html('comments', ['heading' => '0 comments', 'closed_text' => 'Closed'])) === '');
+
+$h = render_html('comments', ['heading' => '0 comments', 'form' => $form]);
+check('comments/form-only', strpos($h, $form) !== false && strpos($h, '<ol') === false
+    && strpos($h, '0 comments') === false);
+
+// ─────────────────────────────────────────────────
 // Summary
 // ─────────────────────────────────────────────────
 echo "\n" . str_repeat('─', 40) . "\n";

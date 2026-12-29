@@ -1,0 +1,156 @@
+/**
+ * Comments Component - Base Styles
+ *
+ * Structure and behavior only. Requires a style file (e.g., plato.css).
+ *
+ * The form and pagination markup comes from the host (WordPress core's
+ * comment_form() and paginate_comments_links()), so it is styled through
+ * core's own class names. Those rules are scoped to .anti-comments rather than
+ * .anti-comments__form because comment-reply.js moves the form into the list.
+ *
+ * @package Anticustom
+ */
+
+.anti-comments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--anti-comments-gap, 1.5rem);
+}
+
+.anti-comments__heading,
+.anti-comments__closed {
+    margin: 0;
+}
+
+/* ==========================================================================
+   Thread (flat list, indented by depth up to a cap)
+   ========================================================================== */
+
+.anti-comments__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--anti-comments-item-gap, 1rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.anti-comments__item {
+    min-width: 0;
+    margin-inline-start: calc(
+        max(0, min(var(--anti-comments-depth, 1) - 1, var(--anti-comments-max-indents, 4)))
+        * var(--anti-comments-indent, 2rem)
+    );
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+
+.anti-comments__pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--anti-comments-field-gap, 0.5rem);
+}
+
+.anti-comments .page-numbers {
+    color: inherit;
+}
+
+.anti-comments .page-numbers.current {
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Comment Form
+   ========================================================================== */
+
+/* Moved under a comment by comment-reply.js */
+.anti-comments__item .comment-respond {
+    margin-top: var(--anti-comments-item-gap, 1rem);
+}
+
+.anti-comments .comment-reply-title {
+    margin: 0 0 var(--anti-comments-item-gap, 1rem);
+}
+
+.anti-comments .comment-reply-title small {
+    margin-inline-start: 0.5em;
+}
+
+.anti-comments .comment-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--anti-comments-item-gap, 1rem);
+}
+
+/* Full width by default, so fields added by plugins get their own row */
+.anti-comments .comment-form > * {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.anti-comments .comment-form > .comment-form-author,
+.anti-comments .comment-form > .comment-form-email {
+    grid-column: span 1;
+}
+
+.anti-comments .comment-form-author,
+.anti-comments .comment-form-email,
+.anti-comments .comment-form-url,
+.anti-comments .comment-form-comment {
+    display: flex;
+    flex-direction: column;
+    gap: var(--anti-comments-field-gap, 0.5rem);
+}
+
+.anti-comments .comment-form-cookies-consent {
+    display: flex;
+    align-items: baseline;
+    gap: var(--anti-comments-field-gap, 0.5rem);
+}
+
+.anti-comments .comment-form textarea,
+.anti-comments .comment-form input:is([type="text"], [type="email"], [type="url"]) {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--anti-comments-control-padding, 0.5rem 0.75rem);
+    font-family: inherit;
+    font-size: var(--anti-comments-control-font, 1rem);
+}
+
+.anti-comments .comment-form textarea {
+    resize: vertical;
+}
+
+.anti-comments .form-submit .submit {
+    padding: var(--anti-comments-submit-padding, 0.5rem 1rem);
+    font-family: inherit;
+    font-size: var(--anti-comments-control-font, 1rem);
+    cursor: pointer;
+}
+
+.anti-comments .comment-respond a {
+    color: inherit;
+}
+
+.anti-comments .page-numbers:focus-visible,
+.anti-comments .comment-respond :is(a, input, textarea):focus-visible {
+    outline: var(--border-m, var(--border, 2px)) solid var(--palette-hard-contrast, #0f172a);
+    outline-offset: var(--border-m, var(--border, 2px));
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@container (max-width: 768px) {
+    .anti-comments__item {
+        --anti-comments-max-indents: 2;
+        --anti-comments-indent: 1rem;
+    }
+
+    .anti-comments .comment-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
