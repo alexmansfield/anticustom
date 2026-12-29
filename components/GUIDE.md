@@ -132,7 +132,7 @@ $classes = anti_classes([
 | `anti_attrs(['attr' => value])` | Build HTML attributes (skips null/false/empty) |
 | `attr_escape($val)` | Escape for HTML attributes |
 | `html_escape($val)` | Escape for HTML content |
-| `url_escape($val)` | Escape for URL contexts |
+| `url_escape($val)` | Escape for URL contexts; unsafe schemes (`javascript:`, `data:`) become `''` |
 | `anti_heading_level($val, $default)` | Clamp a `level` prop to a safe tag (`h1`–`h6`/`p`) |
 | `anti_component($type, $props)` | Render a child component |
 | `anti_get_schema($name)` | Load a component schema (cached) |

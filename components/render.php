@@ -67,9 +67,14 @@ if (!function_exists('html_escape')) {
 }
 
 if (!function_exists('url_escape')) {
+    /**
+     * Escape a URL for an href/src attribute. Unsafe schemes (javascript:,
+     * data:, …) return '' — escaping alone doesn't stop them executing.
+     */
     function url_escape(string $value): string
     {
-        return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        $value = trim($value);
+        return anti_field_safe_href($value) ? htmlspecialchars($value, ENT_QUOTES, 'UTF-8') : '';
     }
 }
 
