@@ -22,6 +22,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Require JSON: other sites can't send it here without a CORS preflight, which
+// this endpoint never grants. Props may carry trusted HTML (ADR 0031), so a
+// cross-site form post must not be able to render them on this origin.
+$contentType = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]));
+if ($contentType !== 'application/json') {
+    http_response_code(415);
+    echo 'Content-Type must be application/json';
+    exit;
+}
+
 // Parse JSON body
 $input = json_decode(file_get_contents('php://input'), true);
 if (!is_array($input) || empty($input['component'])) {

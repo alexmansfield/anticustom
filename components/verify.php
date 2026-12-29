@@ -351,6 +351,13 @@ check('comment/id', strpos($h, 'id="comment-7"') !== false);
 check('comment/escape', strpos($h, 'Ann &lt;script&gt;') !== false && strpos($h, '<script') === false);
 check('comment/trusted', strpos($h, $comment['content']) !== false && strpos($h, $comment['reply_link']) !== false);
 
+foreach (['javascript:alert(1)', ' JavaScript:alert(1)', "java\tscript:alert(1)", 'data:text/html,x'] as $i => $bad) {
+    $h = render_html('comment', ['author_url' => $bad] + $comment);
+    check("comment/bad-url-{$i}", strpos($h, 'href="" rel=') !== false && stripos($h, 'alert(1)') === false);
+}
+$urls = ['https://a.test/?a=1&b=2' => 'https://a.test/?a=1&amp;b=2', '/path' => '/path', '#x' => '#x', '//a.test' => '//a.test', 'mailto:a@b.test' => 'mailto:a@b.test'];
+check('url/safe', array_map('url_escape', array_keys($urls)) === array_values($urls));
+
 $h = render_html('comments', [
     'comments' => [$comment, ['id' => 8, 'depth' => '3; color: red'] + $comment],
     'heading' => '2 comments',
